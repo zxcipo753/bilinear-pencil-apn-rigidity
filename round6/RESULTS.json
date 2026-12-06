@@ -1,0 +1,202 @@
+{
+  "half_width": 4,
+  "pencil_apn_offsets": 0,
+  "pencil_gl_classes_after_corank_and_span": 1081706,
+  "pencil_gl_classes_after_mutual_test": 212400,
+  "pencil_two_sided_representatives": 10321,
+  "terminal_collisions": 464,
+  "attained_minimum_differential_uniformity": 4,
+  "terminal_opened_differential_distribution": {
+    "4": 224,
+    "8": 240
+  },
+  "control_dimension_six_diagonal_collisions": 32,
+  "cubic_six_rank2J_rank1S": {
+    "shards": 36,
+    "orbits": 282127,
+    "ordinary": 282127,
+    "selected_planes": 98877567
+  },
+  "scalar_z4_5": {
+    "shards": 347,
+    "orbits": 477438,
+    "ordinary": 477437,
+    "selected_planes": 166373382
+  },
+  "scalar_exception_branch_count": 64,
+  "scalar_exception_product_terms": 22597,
+  "projective_scalar_J_shapes": 17751,
+  "all_rank1J_orbits": 105041198014,
+  "all_z_rank1J_rank_S_le_1": 409251811,
+  "rank1J_complementary_open_z0_to_3": 25466952,
+  "six_ray_open_rank2S": {
+    "rank1J": 27138051,
+    "rank2J": 1085431421,
+    "total": 1112569472
+  },
+  "ordinary_direct_six_kernel_samples": 36,
+  "kernel_groups": {
+    "pencil/kernel": {
+      "sources": 431,
+      "receipts": 431,
+      "declarations": 10321,
+      "no_axioms": 0
+    },
+    "pencil/normal_lean": {
+      "sources": 322,
+      "receipts": 322,
+      "declarations": 1272,
+      "no_axioms": 0
+    },
+    "pencil/prefix_lean": {
+      "sources": 63,
+      "receipts": 63,
+      "declarations": 331,
+      "no_axioms": 1
+    },
+    "pencil/label_lean": {
+      "sources": 930,
+      "receipts": 930,
+      "declarations": 930,
+      "no_axioms": 0
+    },
+    "pencil/ledger_lean": {
+      "sources": 22,
+      "receipts": 22,
+      "declarations": 327,
+      "no_axioms": 325
+    },
+    "pencil/stabilizer_lean": {
+      "sources": 77,
+      "receipts": 77,
+      "declarations": 78,
+      "no_axioms": 0
+    },
+    "pencil/signature_lean": {
+      "sources": 77,
+      "receipts": 77,
+      "declarations": 77,
+      "no_axioms": 1
+    },
+    "pencil/terminal_lean": {
+      "sources": 12,
+      "receipts": 12,
+      "declarations": 464,
+      "no_axioms": 0
+    },
+    "rankone/exception_lean": {
+      "sources": 64,
+      "receipts": 64,
+      "declarations": 64,
+      "no_axioms": 64
+    },
+    "rankone/roots_lean": {
+      "sources": 29,
+      "receipts": 29,
+      "declarations": 347,
+      "no_axioms": 0
+    }
+  },
+  "kernel_modules": {
+    "Diagonal": [
+      1,
+      0
+    ],
+    "Hyperplanes": [
+      2,
+      0
+    ],
+    "PlaneRules": [
+      2,
+      0
+    ],
+    "DiagonalPartition": [
+      2,
+      0
+    ],
+    "AlternatingRadical": [
+      1,
+      0
+    ],
+    "ScalarDiagonal": [
+      2,
+      0
+    ],
+    "AllWidthDiagonal": [
+      1,
+      0
+    ],
+    "FromCertificate": [
+      2,
+      0
+    ],
+    "Transport": [
+      3,
+      0
+    ],
+    "FiniteSearch": [
+      2,
+      0
+    ],
+    "PencilFour": [
+      2,
+      0
+    ],
+    "NormalCover": [
+      2,
+      0
+    ],
+    "PrefixOrbits": [
+      1,
+      0
+    ],
+    "PrefixMatching": [
+      1,
+      0
+    ],
+    "SharpFour": [
+      4,
+      0
+    ],
+    "ThreeDiagonal": [
+      32,
+      0
+    ],
+    "SixIndependent": [
+      5,
+      1
+    ],
+    "SepticException": [
+      10,
+      9
+    ],
+    "SepticBinding": [
+      2,
+      1
+    ]
+  },
+  "receipt_digest_sha256": "50c2f8f596148c50f328b6dafd9834173854b023186925d1b3580d341e818cdb",
+  "read_only_dependency_sha256": {
+    "round4/CubicKernel.lean": "a8ad86e1f33ec3ca02ad3d2019bf146c9e1cd172e31363ae6f53f495d416e087",
+    "round4/DirectionProof.lean": "d432f0cf5fbfb1b9b90f78bece25e66db6b52e1a585a0290b26d648345eeabfc",
+    "round4/cubic_sieve.cpp": "dfb0a9dad5d9b69b2d35cd45601c842afb1a3d9eb2cd66ae54436c21e3f0a406",
+    "round5/AffineAxis.lean": "30d64bbb2e6ad778d246f8f4cfbd04fd89bbf4fac2af61d30ba7029981a6ae7c",
+    "round5/BilinearAxis.lean": "76fe6ab3898715127da01ad62d178d657c704340317ed591677db3b2f951add4",
+    "round5/BoundaryKernel.lean": "69ae9033a1ff9cd2c4b258e9ed0deac9bdb745a4cbd385f226a1789bd916e162",
+    "round5/BoundaryReflection.lean": "afba9e371da55455021c024401c05f11ccda4e44cfc1158993b3dbbad4621213",
+    "round5/ButterflyExact.lean": "459bb88c03043e0b0079cf869f533752550c9ab6f8f39d88c18b70e41019be7a",
+    "round5/CompactData.lean": "ff64e86e2aff6d42161d9d1a7c150bca805465273a7771ec73bfd05af1a6d536",
+    "round5/CompactXor.lean": "c9066b4708106b43dc5c72625ab83fec7b149e5ec23b664a4da75d633ca07ec3",
+    "round5/LinearShift.lean": "1138d892a4670e7e8625365a18d443df09da2f47c7bfcaa78602d34b999ef84c",
+    "round5/MarkedSix.lean": "5a1c5ebe2449ac6fc20a7c22ef514f620c50fa86109d5f33c203a2aebcddab3c",
+    "round5/PencilAxisThree.lean": "4424804653f039cfc358fe24a342c7a1a2210a0656cdc3a861c0dbb7348fb45b",
+    "round5/PencilPartition.lean": "085efd2f449ff65ced0b655b1f1ab6ad9206fc6faf4be4908308cd01d57ed7c0",
+    "round5/PencilProjection.lean": "379479e6039a18416eebc507a0257d8a4d11917e97a40ba7d405ea037857cbeb",
+    "round5/PencilSpectrum.lean": "abaa069d44ae8518e6276fedce8471e6ac40146fb00ffed79c5881336ffa6861",
+    "round5/PencilThree.lean": "583224000b43dc2769fb3ee294e146d65f29d0cc4b8740ac4aec1c6f94171a20",
+    "round5/Septic.lean": "1957d0dfb66497971b239770fdfbdeb57155b739264353b5603c685925e851c3",
+    "round5/SquareOrthogonal.lean": "ef56f546540556161a374e5d878a39a02398d6d856ce89a7664382239fd60e3a",
+    "round5/boundary_scan.cpp": "94d4fedab9b9615ca95ddd69183f3c5f5ea16a22a70cbce203f7355238acfac3",
+    "round5/check_boundary.cpp": "16e0d02a58eff345489bf57e7cf800b209ede6c2c5c4559a26d0b0a40a75076e"
+  }
+}

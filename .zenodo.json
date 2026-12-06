@@ -1,0 +1,28 @@
+{
+  "title": "Bilinear-Pencil Open Butterflies and Six-Ray Cubic Rigidity for Eight-Bit APN Permutations",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-06",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "We investigate two structured families related to the eight-bit Big APN problem. First, for arbitrary half-width m >= 1, we prove an all-width diagonal-span theorem for bilinear-pencil open butterflies R_x(y) = Ay + B(x,y) + Q(x) on F_2^m x F_2^m with invertible rows (arbitrary nonsymmetric bilinear B and arbitrary-degree offset Q): if the open butterfly is APN, then span{B(a,a)} = F_2^m (forced at even m by a three-cycle parity obstruction on alternating forms with one-dimensional radical, and at odd m by an integer Walsh coefficient W^2 = 2^m). At m = 4, classifying all admissible four-bit row spaces into 14 three-dimensional and 62 four-dimensional conjugacy classes (distinguished by the rank histogram of XY + X^2 + Y^2 + XYX) and exhausting all 212,400 surviving representatives and all offsets proves that every eight-bit bilinear-pencil open butterfly has differential uniformity at least 4, and this bound is sharp (224 terminal permutations at delta = 4 and 240 at delta = 8). Second, for degree-three permutations in the order-five symmetry class (Class 22 on F_256), we prove Eleven-Line Rigidity (z <= 6; excluding 4,959,241 * 2^88 normalized functions across 7,112,414 full-rank orbits), exclude every six-ray cubic top with rank_K S <= 1 (864,924,507,982,080 * 2^56 normalized functions across 282,127 new rank-two J, rank-one S orbits plus the marked rank-one J family), exclude all 477,438 complementary rank-one orbits at z in {4, 5} (closing the lone five-ray exception by 64 conditional permutation-moment identities), and determine the exact remaining gap to Twelve-Line Rigidity (1,112,569,472 rank-two S orbits) together with the full rank-one J census (105,041,198,014 orbits).",
+  "keywords": [
+    "APN permutations",
+    "Big APN problem",
+    "open butterflies",
+    "bilinear pencils",
+    "finite fields",
+    "symmetric cryptography"
+  ],
+  "license": "cc-by-4.0",
+  "language": "eng"
+}

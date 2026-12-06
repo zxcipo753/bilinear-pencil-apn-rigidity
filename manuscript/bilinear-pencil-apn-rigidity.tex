@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\GL}{\mathrm{GL}}
+
+\title{Bilinear-Pencil Open Butterflies and Six-Ray Cubic Rigidity\\for Eight-Bit APN Permutations}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}. ORCID: \texttt{0009-0009-2486-2485}.} \and Peiwei Wu\thanks{ORCID: \texttt{0009-0008-3096-1669}.}}
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We investigate two structured approaches to the eight-bit Big APN problem---the existence of an almost perfect nonlinear (APN) permutation on $\F_2^8$---obtaining both an all-width structural obstruction and sharp finite classifications.
+
+First, for arbitrary half-width $m\ge 1$, we study \emph{bilinear-pencil open butterflies} on $V\times V$ ($V=\F_2^m$) whose branch map has the form $R_x(y)=Ay+B(x,y)+Q(x)$, with linear $A$, arbitrary (possibly nonsymmetric) bilinear $B:V^2\to V$, arbitrary-degree offset $Q:V\to V$, and every row $y\mapsto R_x(y)$ invertible. We prove an all-width diagonal-span theorem: if the open butterfly $(R_x(y),x)\mapsto(R_y(x),y)$ is APN, then $\langle B(a,a):a\in V\rangle = V$. At even $m$, row invertibility and one-dimensional right kernels already force full span via a three-cycle parity obstruction on alternating forms with one-dimensional radical; at odd $m$, a missing output direction yields an integer Walsh coefficient whose square equals $2^m$. Specializing to $m=4$ (eight-bit permutations), we classify all admissible four-bit pencils into $14$ three-dimensional and $62$ four-dimensional conjugacy classes (distinguished by the rank histogram of $XY+X^2+Y^2+XYX$), exhaust all $212{,}400$ surviving representatives and all arbitrary-degree offsets, and prove that every eight-bit bilinear-pencil open butterfly has differential uniformity at least $4$. The bound is sharp: among $464$ normalized offsets passing the axis and diagonal tests, $224$ attain $\delta=4$ and $240$ attain $\delta=8$.
+
+Second, for degree-three permutations in the order-five symmetry class (Class~22 on $\F_{256}$), we establish \emph{Eleven-Line Rigidity}: any degree-three APN permutation must retain cubic degree on at least $11$ of the $17$ one-dimensional $\F_{16}$-subspaces, excluding $4{,}959{,}241\cdot 2^{88}$ normalized functions across $7{,}112{,}414$ full-rank orbits. At six dropped lines ($z=6$), we exclude every cubic top with $\rank_{\F_{16}} S\le 1$ regardless of $\rank_{\F_{16}} J$ (covering $864{,}924{,}507{,}982{,}080\cdot 2^{56}$ normalized functions across $282{,}127$ new rank-two $J$, rank-one $S$ orbits plus the marked rank-one $J$ family), and we exclude all $477{,}438$ complementary rank-one orbits at $z\in\{4,5\}$, closing the lone five-ray exception by $64$ conditional permutation-moment identities checked in Lean~4 without axioms. We determine the exact remaining gap to Twelve-Line Rigidity ($1{,}112{,}569{,}472$ rank-two $S$ orbits) and the complete rank-one $J$ census ($105{,}041{,}198{,}014$ orbits).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A function $F:\F_2^n\to\F_2^n$ has \emph{differential uniformity} $\delta(F)=\max_{a\ne 0,b\in\F_2^n}|\{x\in\F_2^n:F(x+a)+F(x)=b\}|$, and is \emph{almost perfect nonlinear} (APN) if $\delta(F)=2$. While APN permutations exist in every odd dimension $n$ and in dimension $n=6$ (the sporadic Dillon permutation~\cite{BDMW2010}), the existence of an APN permutation in even dimension $n\ge 8$---most prominently the eight-bit \emph{Big APN problem} ($n=8$)---remains one of the central open problems in symmetric cryptography and finite-field theory.
+
+Two prominent structural avenues have guided searches for eight-bit APN permutations:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item \emph{Open butterfly constructions.} Introduced by Perrin, Udovenko, and Biryukov~\cite{PUB2016} to explain the six-bit Dillon permutation, an open butterfly on $V\times V$ ($V=\F_2^m$) takes a family of bijections $R_x:V\to V$ parameterized by $x\in V$ and defines the involution-like permutation
+\[
+H_R(R_x(y),x) \;=\; (R_y(x),y).
+\]
+Generalized butterflies with Gold-exponent branches $R_x(y)=(y+\alpha x)^{2^i+1}+\beta x^{2^i+1}$ were classified by Canteaut, Perrin, and Tian~\cite{CPT2018}, who proved that none is APN for $m\ge 4$. A natural next family keeps every branch $R_x(y)$ affine in $y$ while allowing an arbitrary (not necessarily symmetric or power-function) bilinear coupling $B(x,y)$ and an arbitrary-degree offset $Q(x)$:
+\[
+R_x(y) \;=\; Ay + B(x,y) + Q(x).
+\]
+\item \emph{Order-five symmetric cubic permutations (Class~22).} Beierle, Brinkmann, and Leander~\cite{BBL2020} classified linear automorphism groups of eight-bit APN permutations, highlighting the fixed-point-free order-five action $F(\omega x)=\omega^k F(x)$ ($k\in\{1,2,3,4\}$, $\omega\in\F_{16}^\times$ of order $5$), known as Class~22. Quadratic Class~22 functions have been exhaustively ruled out~\cite{Kuznetsov2026}, leaving algebraic degree three as the minimal open degree.
+\end{enumerate}
+
+\subsection{Main results}
+
+\begin{theorem}[All-width diagonal span obstruction for bilinear-pencil butterflies]\label{thm:allwidth}
+Let $V=\F_2^m$ ($m\ge 1$), let $A:V\to V$ be linear, $B:V\times V\to V$ bilinear, and $Q:V\to V$ arbitrary, and suppose $y\mapsto R_x(y)=Ay+B(x,y)+Q(x)$ is invertible for every $x\in V$. If the open butterfly $(R_x(y),x)\mapsto(R_y(x),y)$ is APN, then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item for every $a\in V\setminus\{0\}$, $\dim\ker B(\cdot,a)=1$ with unique nonzero kernel vector $k_a$, and the assignment $a\mapsto\ell_a$ mapping $a$ to the unique nonzero linear functional annihilating $B(V,a)$ is a bijection from $V\setminus\{0\}$ onto $V^*\setminus\{0\}$ satisfying $\ell_a(Aa)=1$;
+\item both $Q$ and $G(x):=Q(x)+B(x,x)$ are APN functions on $V$, with derivative-image partitions $I_a(Q)+B(a,k_a)=V\setminus I_a(Q)$ and $I_a(G)+B(a,a)=V\setminus I_a(G)$ for all $a\ne 0$;
+\item the diagonal values span the full output space: $\langle B(a,a):a\in V\rangle = V$.
+\end{enumerate}
+\end{theorem}
+
+At even $m$, part~(iii) holds already from row invertibility and one-dimensional right kernels, without invoking $Q$: any functional vanishing on all $B(a,a)$ yields an alternating bilinear form with a one-dimensional radical, which is impossible when $2^m\equiv 1\pmod{3}$ (Lemma~\ref{lem:3cycle}). At odd $m$, part~(iii) follows from a Walsh-transform contradiction $W^2=2^m$ on the quotient along a missing direction. At $m=3$, part~(ii) immediately explains all $32$ final offsets surviving the axis conditions in six-bit bilinear-pencil searches.
+
+\begin{theorem}[Sharp eight-bit bilinear-pencil exclusion]\label{thm:8bit-butterfly}
+For $m=4$ ($V=\F_2^4$), every open butterfly with invertible rows $R_x(y)=Ay+B(x,y)+Q(x)$ (arbitrary linear $A$, arbitrary nonsymmetric bilinear $B$, arbitrary-degree $Q$) satisfies
+\[
+\delta(H_R) \;\ge\; 4.
+\]
+The lower bound is attained: up to normalization, exactly $464$ offsets pass the axis and diagonal restrictions across all $212{,}400$ mutual-kernel pencil representatives, yielding $224$ permutations with $\delta=4$ and $240$ permutations with $\delta=8$.
+\end{theorem}
+
+For degree-three Class~22 functions on $E=\F_{256}$ ($K=\F_{16}\subset E$), an output Frobenius map normalizes $F(\omega x)=\omega F(x)$, forcing $F(0)=0$. Its cubic monomial exponents split into two sectors,
+\[
+J=\{11,26,41,56,131,146,161,176\}, \qquad S=\{21,81,76,196\},
+\]
+where only $C_J$ contributes degree-three terms along the $17$ one-dimensional $K$-lines in $E$. Write $z\in\{0,\dots,17\}$ for the number of $K$-lines on which $F$ drops below degree three, and write $\rank_K J$ and $\rank_K S$ for the $K$-dimensions of the image spans of $C_J$ and $C_S$.
+
+\begin{theorem}[Eleven-Line Rigidity and six-ray/rank-one cubic exclusions in Class~22]\label{thm:class22}
+Let $F:\F_{256}\to\F_{256}$ have binary algebraic degree at most three and satisfy $F(\omega x)=\omega^k F(x)$ ($k\in\{1,2,3,4\}$).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \emph{Eleven-Line Rigidity.} If $F$ is an APN permutation, then $z\le 6$, i.e., $F$ has binary degree three on at least $11$ of the $17$ one-dimensional $K$-subspaces. Every prescribed $7$-line drop space ($2^{96}$ normalized functions; $4{,}959{,}241\cdot 2^{88}$ across all $z\ge 7$) contains no APN permutation.
+\item \emph{Six-ray $\rank_K S\le 1$ theorem.} If $z=6$ and $\rank_K S\le 1$, no completion $F=C+Q+L$ is an APN permutation, irrespective of $\rank_K J\in\{1,2\}$ (covering $864{,}924{,}507{,}982{,}080\cdot 2^{56}$ normalized functions).
+\item \emph{Four- and five-ray rank-one theorem.} If $\rank_K J=1$, $\rank_K S\le 1$, and $z\in\{4,5\}$, no completion is an APN permutation (covering all $477{,}438$ complementary orbits, plus all same-output-line orbits via the component-degree theorem~\cite{CSV2017}).
+\item \emph{Exact boundaries.} The remaining gap to Twelve-Line Rigidity ($z=6$) consists of exactly $1{,}112{,}569{,}472$ rank-two $S$ orbits ($27{,}138{,}051$ with $\rank_K J=1$ and $1{,}085{,}431{,}421$ with $\rank_K J=2$). Across all $z$, the $\rank_K J=1$ census comprises $17{,}751$ projective septic shapes and $105{,}041{,}198{,}014$ total cubic-top orbits, leaving $25{,}466{,}952$ complementary $\rank_K S\le 1$ orbits at $z\in\{0,1,2,3\}$.
+\end{enumerate}
+\end{theorem}
+
+\section{All-Width Bilinear-Pencil Obstructions}\label{sec:allwidth}
+
+Let $V=\F_2^m$, $R_x(y)=Ay+B(x,y)+Q(x)$ with invertible rows, and $H_R(R_x(y),x)=(R_y(x),y)$. Parametrizing the graph of $H_R$ by $(x,y)\mapsto(x,y,R_x(y),R_y(x))$, an APN collision corresponds to an affine binary two-plane in the graph. For independent directions $(a,b),(c,d)\in V^2$, direct expansion of second differences $D_u D_v f(x)=f(x)+f(x+u)+f(x+v)+f(x+u+v)$ cancels all linear terms ($A$ and any affine component of $Q$) and yields the exact decoupled system:
+\begin{equation}\label{eq:4pt}
+D_a D_c Q(x) \;=\; B(a,d)+B(c,b), \qquad D_b D_d Q(y) \;=\; B(b,c)+B(d,a),
+\end{equation}
+where $x,y\in V$ may be chosen independently. In particular, $A=R_0-Q(0)$ is invertible, so replacing $R_x$ by $A^{-1}R_x$ normalizes $A=I$; adding an affine map to $Q$ leaves~\eqref{eq:4pt} invariant, so we may normalize $Q(0)=Q(e_1)=\cdots=Q(e_m)=0$.
+
+\subsection{Normal bijection and the three-cycle parity lemma}
+
+\begin{lemma}[Right kernels and normal bijection]\label{lem:normal}
+Under the hypotheses of Theorem~\ref{thm:allwidth}, if $H_R$ is APN then for every $a\in V\setminus\{0\}$:
+\begin{enumerate}[label=\textup{(\roman*)},nosep,leftmargin=2em]
+\item $\dim\ker B(\cdot,a)=1$ (let $k_a$ be its unique nonzero vector) and $B(a,k_a)\ne 0$;
+\item the unique nonzero functional $\ell_a\in V^*$ annihilating $B(V,a)$ satisfies $\ell_a(Aa)=1$, and $a\mapsto\ell_a$ is a bijection from $V\setminus\{0\}$ onto $V^*\setminus\{0\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Invertibility of $y\mapsto Ay+B(x,y)$ for all $x$ gives $Aa\notin B(V,a)$ for every $a\ne 0$, so $\dim B(V,a)\le m-1$ and $\dim\ker B(\cdot,a)\ge 1$. Taking $(a,0)$ and $(c,0)$ in~\eqref{eq:4pt} shows that $Q$ is APN. For any $k\in\ker B(\cdot,a)\setminus\{0\}$ and any $c\in V$, applying~\eqref{eq:4pt} to the independent directions $(a,0)$ and $(c,k)$ gives
+\[
+D_a D_c Q(x) = B(a,k)+B(c,0)=B(a,k), \qquad D_0 D_k Q(y)=0=B(0,c)+B(k,a)=B(k,a)=0.
+\]
+Hence for every $k\in\ker B(\cdot,a)\setminus\{0\}$, the second equation of~\eqref{eq:4pt} holds identically, so APN forbids $D_a D_c Q(x)=B(a,k)$ for all $x,c$. Thus $I_a(Q):=\{D_a Q(x):x\in V\}$ (of size $2^{m-1}$ since $Q$ is APN) is disjoint from $I_a(Q)+B(a,k)$ for every nonzero $k\in\ker B(\cdot,a)$. This forces $B(a,k)\ne 0$, and moreover $I_a(Q)+B(a,k)=V\setminus I_a(Q)$ is uniquely determined, so the set $\{B(a,k):k\in\ker B(\cdot,a)\setminus\{0\}\}$ can contain at most one vector; since $k\mapsto B(a,k)$ is linear with trivial kernel on $\ker B(\cdot,a)$, this forces $\dim\ker B(\cdot,a)=1$ and $B(a,k_a)\ne 0$.
+
+Consequently $\dim B(V,a)=m-1$, so there is a unique nonzero functional $\ell_a\in V^*$ vanishing on $B(V,a)$. Because $Aa\notin B(V,a)$, we have $\ell_a(Aa)=1$. If $\ell_a=\ell_b=\ell$ for distinct nonzero $a,b$, bilinearity implies $\ell(B(V,a+b))=0$, forcing $\ell_{a+b}=\ell$; yet $\ell(A(a+b))=\ell(Aa)+\ell(Ab)=1+1=0$, a contradiction. Since $|V\setminus\{0\}|=|V^*\setminus\{0\}|=2^m-1$, the map $a\mapsto\ell_a$ is bijective.
+\end{proof}
+
+\begin{lemma}[Three-cycle parity for alternating forms]\label{lem:3cycle}
+Let $V=\F_2^m$ and let $b:V\times V\to\F_2$ be an alternating bilinear form ($b(x,x)=0$, hence symmetric) whose radical $\mathrm{rad}(b)=\{y\in V:\forall x,\,b(x,y)=0\}$ has dimension $1$. Then $m$ is odd.
+\end{lemma}
+
+\begin{proof}
+Put $q=2^m$. Exactly $q-2$ right arguments $y\in V\setminus\mathrm{rad}(b)$ yield a nonzero linear functional $x\mapsto b(x,y)$, each taking value $1$ on $q/2$ vectors $x$. Thus the set $E=\{(x,y)\in V^2:b(x,y)=1\}$ has cardinality $|E|=(q-2)q/2$. For every $(x,y)\in E$, alternating bilinearity gives $b(y,x+y)=b(y,x)=1$ and $b(x+y,x)=b(y,x)=1$, and $x,y,x+y$ are pairwise distinct since $b(z,z)=0$. Hence the involution-free map $(x,y)\mapsto(y,x+y)$ partitions $E$ into disjoint $3$-cycles, forcing $3\mid (q-2)q/2$. If $m$ is even, then $q\equiv 1\pmod{3}$ and $(q-2)q\equiv 2\pmod{3}$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:allwidth}]
+Part~(i) and the $Q$-half of part~(ii) are Lemma~\ref{lem:normal}. Put $T(x)=B(x,x)$ and $G=Q+T$. Since $D_u D_v T(x)=B(u,v)+B(v,u)$ is constant in $x$, setting $(a,a),(b,b)$ in~\eqref{eq:4pt} yields $D_a D_b G(x)=0$ iff $(x,y)$ collides, so $G$ is APN. For any $a\ne 0$ and any $b\in V$, the directions $(a,a)$ and $(b,a+b)$ are independent in $V^2$ (even for $b=0$ or $b=a$); using $D_a D_{a+b}=D_a D_b$, both equations of~\eqref{eq:4pt} reduce to $D_a D_b G(x)=B(a,a)=T(a)$. Hence $T(a)\notin I_a(G)+I_a(G)$ for every $a\ne 0$. Because $|I_a(G)|=2^{m-1}$, it follows that $I_a(G)+T(a)=V\setminus I_a(G)$, proving~(ii).
+
+For~(iii), suppose for contradiction that some nonzero functional $\ell\in V^*$ vanishes on $T(x)=B(x,x)$ for all $x\in V$. Set $b(x,y)=\ell(B(x,y))$. Since $b(x,x)=0$, $b$ is alternating and symmetric. By Lemma~\ref{lem:normal}(ii), there is a unique $a\in V\setminus\{0\}$ with $\ell=\ell_a$, so $\mathrm{rad}(b)=\{0,a\}$ has dimension $1$. If $m$ is even, this contradicts Lemma~\ref{lem:3cycle}. If $m$ is odd, let $\chi(u)=(-1)^{\ell(u)}$ and consider the Walsh coefficient $W=\sum_{x\in V}\chi(G(x))\in\Z$. For every $a\ne 0$, since $\ell(T(a))=0$, the partition $I_a(G)+T(a)=V\setminus I_a(G)$ implies that $\ell$ takes values $0$ and $1$ equally often on $I_a(G)$, hence on the multiset $\{D_a G(x):x\in V\}$; therefore $\sum_{x\in V}\chi(G(x)+G(x+a))=0$. Summing over all $a\in V$ yields
+\[
+W^2 \;=\; \sum_{a\in V}\sum_{x\in V}\chi\bigl(G(x)+G(x+a)\bigr) \;=\; 2^m + 0 \;=\; 2^m,
+\]
+impossible for odd $m$ since $W\in\Z$. Thus $\langle B(a,a):a\in V\rangle = V$ for every $m\ge 1$.
+\end{proof}
+
+On any affine binary two-plane with nonzero directions $a,b,c=a+b$, combining the axis and diagonal restrictions of Theorem~\ref{thm:allwidth}(ii) shows that the four-sum $D_a D_b Q(x)$ must avoid the eight (not necessarily distinct) values
+\[
+0,\; c_a,\; c_b,\; c_c,\; e,\; e+T(a),\; e+T(b),\; e+T(c),
+\]
+where $c_u=B(u,k_u)$ and $e=B(a,b)+B(b,a)=T(a)+T(b)+T(c)$. At $m=3$, all $32$ final offsets surviving the axis conditions in six-bit bilinear-pencil searches have $G$ APN yet violate the diagonal translate condition $I_a(G)+T(a)=V\setminus I_a(G)$, giving a unified structural explanation of the six-bit exclusion (while the classical Dillon open butterfly $R_x(y)=(y+2x)^6+x^6$ on $\F_8$ remains APN because its rows are nonlinear in $y$).
+
+\section{Complete Four-Bit Pencil Classification (Theorem~\texorpdfstring{\ref{thm:8bit-butterfly}}{1.2})}\label{sec:8bit}
+
+Normalize $A=I$ on $V=\F_2^4$. By Lemma~\ref{lem:normal}(ii), the normal map $a\mapsto\ell_a$ is a perfect matching between $V\setminus\{0\}$ and $V^*\setminus\{0\}$ satisfying $\ell_a(a)=1$. For each matching, every row matrix $M_x:=B(x,\cdot)$ lies in the linear space
+\[
+U \;=\; \{M\in\mathrm{Mat}_4(\F_2) : \ell_a(Ma)=0 \text{ for all } a\ne 0\},
+\]
+and the row space $W=\langle M_x:x\in V\rangle\subseteq U$ satisfies $\dim(Wa)=3$ for every $a\ne 0$ (hence $\dim W\in\{3,4\}$). Conversely, any subspace $W\subseteq U$ with $\dim(Wa)=3$ for all $a\ne 0$ and any surjection $V\to W$ produces a pencil with all rows $I+M_x$ invertible and exact normal matching $a\mapsto\ell_a$.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Complete enumeration of four-bit admissible bilinear-pencil row spaces and representatives ($m=4$).}
+\label{tab:pencils}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\dim W$ & Labelled spaces & Conj.\ classes & Span-test pencils & Basis classes & Mutual-kernel classes \\
+\midrule
+$3$ & $159{,}488$ & $14$ & $401{,}909{,}760$ & $19{,}946$ & $0$ \\
+$4$ & $1{,}061{,}760$ & $62$ & $21{,}405{,}081{,}600$ & $1{,}061{,}760$ & $212{,}400$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Exhausting the $413{,}568$ injective partial matchings on a hyperplane ($322$ orbits under its stabilizer of order $1{,}344$) and extending to all $160{,}319{,}488$ full matchings yields the distribution $\dim U\in\{1,2,3,4,5\}$ with counts $75{,}889{,}152$, $70{,}069{,}248$, $13{,}281{,}408$, $954{,}240$, and $125{,}440$. Two independent C++20 enumerations (Gaussian systems versus dual-kernel basis assignment) agree identically on Table~\ref{tab:pencils}. Every three-dimensional $W$ carries a common nonzero left kernel vector $k$, forcing $B(k,k)=0$ and failing the mutual-kernel test $B(a,k_a)\ne 0$.
+
+\paragraph{Polynomial rank-histogram fingerprint.}
+To certify independently that the $76=14+62$ conjugacy classes of spaces $W$ are pairwise inequivalent, we form for each $W$ the multiset histogram of $\rank(XY+X^2+Y^2+XYX)$ over all ordered pairs $(X,Y)\in W^2$, encoded as a single integer $\sum_{X,Y\in W} 512^{\rank(XY+X^2+Y^2+XYX)}$. This invariant is preserved under simultaneous conjugation $W\mapsto PWP^{-1}$ and takes $76$ pairwise distinct values across the $76$ representatives, verified by direct Lean~4 kernel receipts alongside a Burnside stabilizer verification.
+
+\paragraph{Exhaustion of all arbitrary-degree offsets and sharpness.}
+After removing the linear term $A$ in~\eqref{eq:4pt}, independent output change $S\in\GL(4,2)$ and simultaneous input change $P\in\GL(4,2)$ via $B'(x,y)=SB(Px,Py)$ reduce the $212{,}400$ four-dimensional pencil representatives (representing $4{,}281{,}984{,}000$ labelled pencils) to $10{,}321$ tensors ($7{,}367$ covering $16$ and $2{,}954$ covering $32$ of the $212{,}400$ representatives), with explicit checked coordinate transports for all $248{,}432$ admissible parameter maps on the $62$ representative spaces.
+
+Two independent solvers exhausted all $11$ free four-bit values of normalized $Q$ across all $212{,}400$ representatives:
+\begin{enumerate}[nosep,leftmargin=1.8em]
+\item an affine-plane-sum solver over all $10{,}795$ binary two-planes in $V^2$ ($28{,}413{,}648$ search nodes), closing every case with zero APN survivors;
+\item a direct truth-table solver enforcing the eight axis/diagonal restrictions on all $140$ affine planes in $V$ ($74{,}330{,}314$ search nodes), leaving exactly $464$ terminal offsets across the $212{,}400$ representatives (and $23$ across the $10{,}321$ reduced tensors), every one of which exhibits an explicit four-point collision.
+\end{enumerate}
+Materializing the $464$ open permutations $H_R$ and computing both their full ordered difference tables and independent unordered-chord counts gives $\delta(H_R)=4$ for $224$ permutations and $\delta(H_R)=8$ for $240$ permutations. Lean~4 kernel receipts verify all $10{,}321$ reduced offset searches, all $464$ direct terminal collision witnesses, and an explicit attaining $\delta=4$ permutation (\texttt{SharpFour.lean}), establishing Theorem~\ref{thm:8bit-butterfly}.
+
+\section{Class~22 Cubic Rigidity and Exact Boundaries (Theorem~\texorpdfstring{\ref{thm:class22}}{1.3})}\label{sec:class22}
+
+Let $E=\F_{256}$, $K=\F_{16}$, and $\omega\in K^\times$ of order $5$, with $F(\omega x)=\omega F(x)$ of binary degree at most $3$. In the reduced polynomial representation, the allowed exponents are $\{1,16\}$ (linear, $2^{16}$ choices), $\{6,36,66,96,136\}$ (quadratic, $2^{40}$ choices), and the two cubic sectors $J=\{11,26,41,56,131,146,161,176\}$ and $S=\{21,81,76,196\}$.
+
+Writing $x=u+\theta v$ in a $K$-basis $\{1,\theta\}$ of $E$, the square $C_J(u+\theta v)^2$ ranges bijectively over all $E$-valued homogeneous binary septics in $(u,v)$ (verified via explicit $8\times 8$ change-of-basis matrices in Lean), while $C_S(x)=s_u(x)+\theta s_v(x)$ with $s_{p,q}(x)=\Tr_{E/K}(px^{21}+qx^{76})$ ($u,v\in K^4$). A $K$-line $vK$ drops below degree $3$ iff $C_J(v)=0$, i.e., iff $[u:v]\in\mathbf{P}^1(K)$ is a projective root of the septic $C_J^2$.
+
+\subsection{Quadratic plane-indicator sieves and permutation moments}
+
+For any fixed cubic top $C$, write a general completion as $F=C+Q+L$, where $z\in\F_2^{40}$ encodes the quadratic coefficients and $L$ is linear (cancelling from all second-derivative plane tests). On a binary two-plane $W=\langle a,b\rangle\subset E$, put $c=D_a D_b C(0)$, $T_W(x)=D_a D_b C(x)+c$, and $K_W(z)=D_a D_b Q(0)$. A collision occurs on a coset of $W$ whenever $c+K_W(z)\in\im T_W$. When $\rank T_W=6$ with independent annihilators $n,m\in E^*$, the membership indicator is the quadratic Boolean polynomial
+\[
+I_W(z) \;=\; \bigl(1+n(c+K_W(z))\bigr)\bigl(1+m(c+K_W(z))\bigr).
+\]
+Any subset of planes whose indicators sum to the constant polynomial $1\in\F_2[z_1,\dots,z_{40}]$ certifies a collision for all $2^{40}$ quadratic (and $2^{16}$ linear) completions simultaneously, verified via interpolation on the $821$ inputs of Hamming weight at most $2$.
+
+When ordinary indicators alone do not span $1$, bijectivity supplies additional exact equations: for any three distinct output coordinate bits $F_i,F_j,F_k$, any permutation satisfies
+\[
+M_{ijk}(F) \;=\; \sum_{x\in E} F_i(x)F_j(x)F_k(x) \;=\; 0 \quad \text{in }\F_2,
+\]
+because $32$ outputs have all three bits equal to $1$. In degree $3$, every term involving $L$ has degree $\le 1+3+3=7$ and every term with two $Q$-factors has degree $\le 2+2+3=7$, both summing to $0$ over $\F_2^8$; thus $M_{ijk}(C+Q+L)$ is \emph{affine} in $z$ and independent of $L$. Adjoining $z_\ell M_{ijk}(z)$ to the quadratic indicator system (or splitting on a small subset of bits) yields mixed unit identities excluding every permuting completion.
+
+\subsection{Eleven-Line Rigidity (\texorpdfstring{$z\ge 7$}{z >= 7})}
+
+When $z\ge 8$, the septic $C_J^2$ vanishes identically ($C_J=0$), already excluded by earlier $C_J=0$ rigidity. When $z=7$, $C_J^2$ is a nonzero scalar multiple of the product of its seven $K$-rational projective root factors, forcing $\rank_K J=1$. Fixing the seven-set (five semilinear orbits totaling $\binom{17}{7}=19{,}448$ seven-sets) and normalizing $C_J$ to a fixed map $H:E\to K$, the output stabilizer of $H$ acts on $H+s_u+\theta s_v$ by $(u,v)\mapsto(u+sv,tv)$. If $v=0$, the quotient coordinate has degree at most $2$, impossible for an even-dimensional APN permutation~\cite{CSV2017}. For $v\ne 0$, the remaining $4{,}369\cdot 4{,}096=17{,}895{,}424$ pairs per shape reduce under the five shape stabilizers (Table~\ref{tab:z7}) to $7{,}112{,}414$ full-rank orbits. Every single one produces an ordinary XOR plane certificate (totalling $2{,}488{,}401{,}008$ plane entries, zero exceptions), proving Theorem~\ref{thm:class22}(i) and covering $\binom{17}{7}\cdot 255\cdot 2^{88}$ new maps ($4{,}959{,}241\cdot 2^{88}$ in total with $C_J=0$).
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Complete orbit census and ordinary XOR plane certificates for Eleven-Line Rigidity ($z=7$) and six-ray rank-two $J$, rank-one $S$ exclusions ($z=6$).}
+\label{tab:z7}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Stratum & Mask & Sets & Stab. & Orbits excluded & Plane entries & Rank-$2$ $S$ gap \\
+\midrule
+$z=7$ & $127$ & $4{,}080$ & $12$ & $1{,}491{,}806$ & $521{,}917{,}235$ & $0$ \\
+$z=7$ & $319$ & $2{,}720$ & $18$ & $995{,}092$ & $348{,}050{,}387$ & $0$ \\
+$z=7$ & $367$ & $8{,}160$ & $6$ & $2{,}983{,}308$ & $1{,}043{,}871{,}229$ & $0$ \\
+$z=7$ & $415$ & $4{,}080$ & $12$ & $1{,}492{,}564$ & $522{,}260{,}240$ & $0$ \\
+$z=7$ & $871$ & $408$ & $120$ & $149{,}644$ & $52{,}301{,}917$ & $0$ \\
+\cmidrule{2-7}
+\emph{Subtotal $z=7$} & & $19{,}448$ & & $7{,}112{,}414$ & $2{,}488{,}401{,}008$ & $0$ \\
+\midrule
+$z=6,\ \rank J=2,\ \rank S=1$ & $63$ & $8{,}160$ & $6$ & $185{,}725$ & $65{,}090{,}758$ & $715{,}653{,}080$ \\
+$z=6,\ \rank J=2,\ \rank S=1$ & $95$ & $1{,}360$ & $36$ & $31{,}144$ & $10{,}916{,}980$ & $119{,}289{,}931$ \\
+$z=6,\ \rank J=2,\ \rank S=1$ & $123$ & $2{,}040$ & $24$ & $46{,}560$ & $16{,}314{,}634$ & $178{,}918{,}730$ \\
+$z=6,\ \rank J=2,\ \rank S=1$ & $399$ & $816$ & $60$ & $18{,}698$ & $6{,}555{,}195$ & $71{,}569{,}680$ \\
+\cmidrule{2-7}
+\emph{Subtotal $z=6,\ \rank J=2$} & & $12{,}376$ & & $282{,}127$ & $98{,}877{,}567$ & $1{,}085{,}431{,}421$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Six dropped lines (\texorpdfstring{$z=6$}{z = 6}) and the rank-one \texorpdfstring{$J$}{J} census}
+
+At $z=6$, dividing $C_J^2$ by its sextic root product $h(u,v)$ leaves a linear factor $\alpha u+\beta v$. If $\alpha,\beta$ are $K$-independent ($\rank_K J=2$), $\GL(2,16)$ fixes one canonical model per six-set across the four six-set shapes (total $\binom{17}{6}=12{,}376$). For $S=0$, all four representatives close directly ($339,357,361,356$ planes, kernel-checked). For $\rank_K S=1$, the $17(16^4-1)=1{,}114{,}095$ options per shape ($4{,}456{,}380$ total) reduce to $282{,}127$ orbits (Table~\ref{tab:z7}); every orbit closes by ordinary XOR certificates ($98{,}877{,}567$ plane entries, zero exceptions), excluding $843{,}828{,}030{,}864{,}000\cdot 2^{56}$ new maps.
+
+If $\alpha,\beta$ are $K$-dependent ($\rank_K J=1$), the residual root coincides with one of the six roots (eight pointed shapes), yielding $34{,}952$ complementary $\rank_K S=1$ representatives. Exactly $34{,}951$ close via ordinary XOR certificates ($12{,}219{,}622$ entries); the lone exception (mask~$399$, root~$2$, trace code $v=145$) is closed by a $305$-term mixed unit identity ($161$ plane indicators and $144$ permutation-moment products, verified by an axiom-free Lean kernel receipt). Combining all subcases establishes Theorem~\ref{thm:class22}(ii) across $864{,}924{,}507{,}982{,}080\cdot 2^{56}$ normalized maps.
+
+\begin{table}[t]
+\centering\small
+\caption{Complete projective $\rank_K J=1$ cubic-top census across all root counts $z$ (Burnside enumeration and independent traversal of all $286{,}331{,}153$ projective septics agree identically).}
+\label{tab:rankone}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$z$ & Projective $J$ shapes & Same-line $S$ (excl.) & Complementary $\rank_K S=1$ & $\rank_K S=2$ \\
+\midrule
+$0$ & $5{,}873$ & $127{,}947{,}853$ & $8{,}662{,}672$ & $34{,}927{,}838{,}610$ \\
+$1$ & $6{,}725$ & $145{,}022{,}190$ & $9{,}819{,}148$ & $39{,}587{,}632{,}275$ \\
+$2$ & $3{,}569$ & $77{,}307{,}395$ & $5{,}234{,}532$ & $21{,}103{,}434{,}300$ \\
+$3$ & $1{,}224$ & $25{,}849{,}854$ & $1{,}750{,}600$ & $7{,}055{,}845{,}300$ \\
+$4$ & $285$ & $5{,}926{,}703$ & $401{,}570$ & $1{,}617{,}668{,}588$ \\
+$5$ & $62$ & $1{,}118{,}954$ & $75{,}868$ & $305{,}278{,}497$ \\
+$6$ & $8$ & $99{,}575$ & $6{,}814$ & $27{,}138{,}051$ \\
+$7$ & $5$ & $26{,}251$ & $1{,}832$ & $7{,}110{,}582$ \\
+\midrule
+Total & $17{,}751$ & $383{,}298{,}775$ & $25{,}953{,}036$ & $104{,}631{,}946{,}203$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:rankone} gives the complete $\rank_K J=1$ census across all $z$, verified by Burnside counting over all $84$ conjugacy classes of the order-$244{,}800$ group and an independent traversal of all $(16^8-1)/15=286{,}331{,}153$ projective septics. At $z\in\{4,5\}$, all $477{,}438=401{,}570+75{,}868$ complementary $\rank_K S=1$ orbits are excluded: $477{,}437$ admit ordinary XOR certificates ($166{,}373{,}382$ plane entries), while the lone $z=5$ exception (septic label $23{,}839$, packed trace $0\mathrm{x}910000$) has lifted rank $570$ before splitting and closes cleanly across all $64$ assignments to the first six quadratic bits via $64$ conditional moment identities ($22{,}597$ product terms across $278$ planes, every branch kernel-verified in Lean~4 without axioms). Summing the $z=6$ rank-two $S$ counts from Tables~\ref{tab:z7} and~\ref{tab:rankone} yields the exact remaining Twelve-Line Rigidity boundary of $1{,}085{,}431{,}421+27{,}138{,}051=1{,}112{,}569{,}472$ orbits.
+
+\section{Formal Verification and Scope}\label{sec:verif}
+
+Our verification architecture separates direct Lean~4 kernel receipts from large-scale dual-checked computational corpora:
+\begin{itemize}[nosep,leftmargin=1.8em]
+\item \textbf{Direct Lean~4 kernel verification (zero \texttt{sorry}, zero custom axioms):} covers the all-width diagonal span proof of Theorem~\ref{thm:allwidth} (including the even-width three-cycle parity lemma and odd-width Walsh quotient), the $76$ four-bit row-space polynomial signatures and Burnside stabilizers, all $10{,}321$ reduced four-bit tensor offset searches, all $464$ direct terminal collision witnesses, the explicit $\delta=4$ sharpness permutation (\texttt{SharpFour}), the $32$ six-bit diagonal witnesses, the $z=6, S=0$ certificates, the $305$-term $z=6$ permutation-moment witness, and all $64$ conditional moment branch identities for the lone $z=5$ exception.
+\item \textbf{Dual independent computational verification:} two independent C++20/Python implementations cross-checked all $160{,}319{,}488$ normal matchings, all $212{,}400$ four-bit pencil representatives and offset searches, all $286{,}331{,}153$ projective septics and Burnside totals, all $7{,}112{,}414$ Eleven-Line Rigidity certificates, all $282{,}127$ six-ray rank-two $J$ certificates, and all $477{,}437$ ordinary four-/five-ray certificates (with a compiled Lean verifier replaying the ordinary corpora; direct kernel replay of the full multi-million ordinary cubic corpus remains open).
+\end{itemize}
+All results remain restricted to bilinear-pencil open butterflies (arbitrary non-affine row families $x\mapsto L_x$ and half-width $m\ge 5$ remain open) and the specified strata of degree-three Class~22 functions; the general eight-bit Big APN problem remains open.
+
+\section*{Author contributions and use of AI}
+
+Qian Peng and Peiwei Wu conceived the research program, posed the bilinear-pencil open butterfly and Class~22 cubic rigidity problems, directed the proof strategy, and take full responsibility for the mathematical content of the paper. AI assistants (Codex and Antigravity) contributed substantially to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
+
+\begin{thebibliography}{9}
+
+\bibitem{BBL2020}
+C.~Beierle, M.~Brinkmann, and G.~Leander,
+\emph{Linearly self-equivalent APN permutations in small dimension},
+IEEE Transactions on Information Theory \textbf{68} (2022), no.~4, 2715--2726. (Also arXiv:2003.12006.)
+
+\bibitem{BDMW2010}
+K.~A.~Browning, J.~F.~Dillon, M.~T.~McQuistan, and A.~J.~Wolfe,
+\emph{An APN permutation in dimension six},
+Finite Fields: Theory and Applications, Contemporary Mathematics \textbf{518} (2010), 33--42.
+
+\bibitem{CSV2017}
+M.~Calderini, M.~Sala, and I.~Villa,
+\emph{A note on APN permutations in even dimension},
+Finite Fields and Their Applications \textbf{46} (2017), 1--6.
+
+\bibitem{CPT2018}
+A.~Canteaut, L.~Perrin, and S.~Tian,
+\emph{If a generalised butterfly is APN then it operates on $6$ bits},
+Cryptography and Communications \textbf{11} (2019), 1147--1164. (Also IACR ePrint 2018/1036.)
+
+\bibitem{Kuznetsov2026}
+O.~Kuznetsov,
+\emph{Quadratic APN functions in dimension $8$ via Gr\"obner basis search in a self-equivalence subspace},
+arXiv:2606.11967, 2026.
+
+\bibitem{PUB2016}
+L.~Perrin, A.~Udovenko, and A.~Biryukov,
+\emph{Cryptanalysis of a theorem: decomposing the only known solution to the Big APN Problem},
+Advances in Cryptology --- CRYPTO~2016, LNCS \textbf{9815}, Springer, 2016, pp.~93--122.
+
+\end{thebibliography}
+
+\end{document}
